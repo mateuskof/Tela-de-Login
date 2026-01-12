@@ -1,0 +1,90 @@
+/* Importa o Tailwind CSS - uma biblioteca de estilos prontos */
+/* Tailwind fornece classes como "flex", "text-center", "p-4", etc. que você pode usar diretamente */
+/* @import é uma regra CSS que importa estilos de outro lugar */
+/* É como copiar e colar todos os estilos do Tailwind neste arquivo */
+@import "tailwindcss";
+
+/* :root define variáveis CSS globais (cores, fontes, etc.) */
+/* :root = o elemento raiz (normalmente <html>) */
+/* Variáveis CSS são como "atalhos" para valores que você usa várias vezes */
+/* Você define uma vez e usa em vários lugares com var(--nome-da-variavel) */
+/* É útil para manter cores consistentes em todo o site */
+:root {
+  /* Define a variável --background com o valor branco (#ffffff) */
+  /* Você pode usar depois em qualquer lugar: background: var(--background) */
+  /* #ffffff = código hexadecimal para a cor branca */
+  /* -- é o prefixo obrigatório para variáveis CSS */
+  --background: #ffffff;
+  
+  /* Define a variável --foreground com cor de texto escura (#171717 = quase preto) */
+  /* foreground = cor do texto (primeiro plano, o que está na frente) */
+  /* #171717 = cinza muito escuro, quase preto */
+  --foreground: #171717;
+}
+
+/* @theme inline - configuração do Tailwind CSS v4 */
+/* Isso conecta as variáveis CSS que você definiu com o sistema do Tailwind */
+/* Assim você pode usar tanto var(--background) quanto classes do Tailwind */
+/* inline = define o tema inline (diretamente aqui) */
+@theme inline {
+  /* --color-background = conecta com o sistema de cores do Tailwind */
+  /* var(--background) = usa o valor da variável --background definida acima */
+  /* Agora você pode usar classes Tailwind que usam background */
+  --color-background: var(--background);
+  
+  /* --color-foreground = conecta a cor do texto com o Tailwind */
+  /* Agora classes Tailwind que usam texto vão usar esta cor */
+  --color-foreground: var(--foreground);
+  
+  /* Conecta as fontes que configuramos no layout.tsx com o Tailwind */
+  /* --font-sans = fonte para textos normais */
+  /* var(--font-geist-sans) = usa a variável da fonte que definimos no layout.tsx */
+  --font-sans: var(--font-geist-sans);
+  
+  /* --font-mono = fonte monoespaçada para códigos */
+  /* var(--font-geist-mono) = usa a variável da fonte mono */
+  --font-mono: var(--font-geist-mono);
+}
+
+/* @media = regra CSS que aplica estilos apenas em certas condições */
+/* prefers-color-scheme: dark = detecta se o usuário prefere tema escuro */
+/* Se o sistema operacional do usuário estiver em modo escuro, esses estilos serão usados */
+/* Isso faz o site se adaptar automaticamente ao tema do sistema */
+@media (prefers-color-scheme: dark) {
+  /* :root dentro do @media = sobrescreve as variáveis quando está em modo escuro */
+  /* Quando o usuário tem tema escuro, essas cores serão usadas ao invés das acima */
+  :root {
+    /* Fundo escuro (quase preto) para modo escuro */
+    /* #0a0a0a = preto bem escuro (quase #000000 mas não completamente preto) */
+    --background: #0a0a0a;
+    
+    /* Texto claro (quase branco) para modo escuro */
+    /* #ededed = cinza bem claro, quase branco (para ser legível no fundo escuro) */
+    --foreground: #ededed;
+  }
+}
+
+/* Estilos aplicados ao elemento <body> (corpo da página) */
+/* body é o elemento HTML que contém todo o conteúdo visível da página */
+/* Esses estilos afetam toda a página */
+body {
+  /* Define a cor de fundo usando a variável --background */
+  /* var(--background) pega o valor da variável definida em :root */
+  /* Se for modo claro = branco, se for modo escuro = preto */
+  /* background = cor de fundo da página inteira */
+  background: var(--background);
+  
+  /* Define a cor do texto usando a variável --foreground */
+  /* var(--foreground) pega o valor da variável definida em :root */
+  /* Se for modo claro = escuro, se for modo escuro = claro */
+  /* color = cor do texto (não confunda com background-color) */
+  color: var(--foreground);
+  
+  /* Define a família de fontes (tipo de letra) */
+  /* É uma lista de fontes em ordem de preferência */
+  /* Arial = primeira opção (se estiver instalada no computador do usuário) */
+  /* Helvetica = segunda opção (se Arial não estiver disponível) */
+  /* sans-serif = fonte genérica sem serifa (sem "pézinho" nas letras) - última opção */
+  /* O navegador vai usar a primeira fonte que encontrar instalada */
+  font-family: Arial, Helvetica, sans-serif;
+}

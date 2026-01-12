@@ -1,0 +1,300 @@
+/* * = seletor universal - aplica a TODOS os elementos da página */
+/* Qualquer coisa dentro das chaves {} será aplicada a todos os elementos */
+/* É como dizer "para todos os elementos, faça isso" */
+* {
+  /* box-sizing: border-box = muda como o navegador calcula o tamanho dos elementos */
+  /* Por padrão (content-box): se você define width: 100px e padding: 10px, o total fica 120px */
+  /* Com border-box: o padding e border são incluídos nos 100px, então fica exatamente 100px */
+  /* Isso evita problemas de elementos maiores que o esperado */
+  /* É uma prática recomendada e usada em quase todos os projetos modernos */
+  box-sizing: border-box;
+}
+
+/* Estilos aplicados ao elemento <body> */
+/* Esses estilos sobrescrevem ou complementam os estilos do globals.css */
+body {
+  /* margin: 0 = remove todas as margens padrão do navegador */
+  /* Por padrão, o body tem uma margem pequena (geralmente 8px) que deixa um espaço branco nas bordas */
+  /* margin: 0 remove isso, fazendo o conteúdo começar bem na borda da tela (sem espaços) */
+  margin: 0;
+  
+  /* Define a fonte (já está no globals.css também, mas não tem problema repetir) */
+  /* Se houver conflito, o último definido ganha ou o mais específico ganha */
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+/* Estilos para elementos com a classe "container" */
+/* .container significa "qualquer elemento com className='container'" */
+/* Este é o container principal que divide a tela em duas partes (esquerda e direita) */
+.container {
+  /* height: 100vh = altura de 100% da altura da tela */
+  /* vh = viewport height (altura da janela do navegador) */
+  /* 100vh = 100% da altura visível da tela */
+  /* Isso faz o container ocupar toda a altura da tela, do topo até embaixo */
+  height: 100vh;
+  
+  /* width: 100% = largura de 100% da tela */
+  /* % = porcentagem do elemento pai (no caso, a tela inteira ou o body) */
+  /* 100% = ocupa todo o espaço disponível horizontalmente */
+  width: 100%;
+  
+  /* display: flex = ativa o Flexbox (sistema de layout do CSS) */
+  /* Flexbox permite organizar elementos em linha ou coluna facilmente */
+  /* Por padrão, flex coloca os elementos lado a lado (em linha horizontal) */
+  /* É muito útil para criar layouts responsivos e centralizar elementos */
+  display: flex;
+}
+
+/* Comentário CSS - não afeta o código, só explica */
+/* LADO ESQUERDO */
+
+/* Estilos para elementos com a classe "left" */
+/* .left = lado esquerdo da tela (onde fica o formulário de login) */
+.left {
+  /* width: 40% = ocupa 40% da largura da tela */
+  /* Os outros 60% ficam para o lado direito */
+  /* Junto com .right (60%), totaliza 100% da tela */
+  width: 40%;
+  
+  /* background: linear-gradient = cria um gradiente (transição suave de cores) */
+  /* 120deg = ângulo do gradiente (120 graus = diagonal indo para o canto superior direito) */
+  /* #000000 = cor inicial (preto) */
+  /* #2b0a3d = cor final (roxo muito escuro) */
+  /* O resultado é um fundo que vai do preto ao roxo escuro na diagonal */
+  /* É um efeito visual bonito ao invés de uma cor sólida */
+  background: linear-gradient(120deg, #000000, #2b0a3d);
+  
+  /* display: flex = ativa flexbox também aqui (para centralizar o formulário) */
+  /* Isso permite usar align-items e justify-content para centralizar */
+  display: flex;
+  
+  /* align-items: center = centraliza verticalmente (no meio da altura) */
+  /* Funciona porque o pai (.left) tem display: flex */
+  /* Isso faz o formulário ficar no meio vertical da seção esquerda */
+  align-items: center;
+  
+  /* justify-content: center = centraliza horizontalmente (no meio da largura) */
+  /* Funciona porque o pai (.left) tem display: flex */
+  /* Isso faz o formulário ficar no meio horizontal da seção esquerda */
+  /* Junto com align-items: center, centraliza completamente o formulário */
+  justify-content: center;
+}
+
+/* Estilos para elementos com a classe "login-box" */
+/* .login-box = a caixa que contém o formulário de login */
+.login-box {
+  /* width: 320px = largura fixa de 320 pixels */
+  /* px = pixels (unidade de medida absoluta) */
+  /* Fixo significa que não muda de tamanho mesmo se a tela for maior ou menor */
+  width: 320px;
+  
+  /* color: white = cor do texto branca */
+  /* Isso afeta todo o texto dentro da .login-box (títulos, labels, etc.) */
+  /* Como o fundo é escuro, o texto branco fica legível */
+  color: white;
+}
+
+/* Estilos para o título h1 que está DENTRO de .login-box */
+/* .login-box h1 = qualquer h1 que esteja dentro de um elemento com classe login-box */
+/* Espaço entre .login-box e h1 significa "h1 que está dentro de login-box" */
+/* Isso é mais específico que apenas h1, então sobrescreve estilos gerais de h1 */
+.login-box h1 {
+  /* margin-bottom: 30px = espaço de 30 pixels abaixo do título */
+  /* Cria um espaço entre o título e o que vem depois (o formulário) */
+  /* margin = espaço externo (fora do elemento) */
+  margin-bottom: 30px;
+  
+  /* font-size: 28px = tamanho da letra de 28 pixels */
+  /* px = pixels, unidade absoluta */
+  /* 28px é um tamanho médio-grande, bom para títulos principais */
+  font-size: 28px;
+}
+
+/* Estilos para os labels (rótulos) dentro de .login-box */
+/* Labels são os textos "Email" e "Senha" que aparecem acima dos campos */
+.login-box label {
+  /* font-size: 14px = letra pequena de 14 pixels */
+  /* Menor que o h1, mas ainda legível */
+  font-size: 14px;
+  
+  /* opacity: 0.8 = torna o texto um pouco transparente (80% opaco) */
+  /* 1.0 = totalmente opaco (visível), 0.0 = totalmente transparente (invisível) */
+  /* 0.8 = um pouco transparente, deixando o texto mais sutil/discreto */
+  /* Isso faz o label ficar mais discreto, destacando os campos de input */
+  opacity: 0.8;
+}
+
+/* Estilos para os campos de input dentro de .login-box */
+/* Inputs são os campos onde o usuário digita o email e senha */
+.login-box input {
+  /* width: 100% = ocupa 100% da largura do elemento pai (a .login-box) */
+  /* Como .login-box tem 320px, o input terá 320px de largura */
+  /* 100% é relativo ao pai, então se o pai mudar, o input muda também */
+  width: 100%;
+  
+  /* padding: 10px = espaço interno de 10 pixels em todos os lados */
+  /* Cria um espaço entre a borda do campo e o texto digitado */
+  /* padding = espaço interno (dentro do elemento) */
+  /* Isso faz o campo ficar mais confortável para digitar */
+  padding: 10px;
+  
+  /* margin: 8px 0 20px = margens (espaço externo) */
+  /* Formato: topo direita embaixo esquerda */
+  /* 8px = espaço em cima */
+  /* 0 = espaço nas laterais (esquerda e direita) */
+  /* 20px = espaço embaixo */
+  /* Cria espaçamento entre os campos de input */
+  margin: 8px 0 20px;
+  
+  /* background: transparent = fundo transparente (não tem cor de fundo) */
+  /* O campo fica com fundo transparente, deixando ver o gradiente do fundo */
+  /* Isso cria um efeito visual onde o campo "flutua" sobre o fundo */
+  background: transparent;
+  
+  /* border: 1px solid #6a4cff = borda de 1 pixel, sólida, na cor roxa */
+  /* 1px = espessura da borda (1 pixel) */
+  /* solid = linha contínua (não tracejada ou pontilhada) */
+  /* #6a4cff = cor roxa em hexadecimal */
+  /* A borda ajuda a ver onde o campo começa e termina */
+  border: 1px solid #6a4cff;
+  
+  /* border-radius: 6px = bordas arredondadas de 6 pixels */
+  /* Quanto maior o valor, mais arredondado fica */
+  /* 6px cria um arredondamento sutil, moderno */
+  /* Sem isso, os cantos seriam quadrados/perpendicular */
+  border-radius: 6px;
+  
+  /* color: white = cor do texto digitado (branca) */
+  /* Assim você pode ver o que está digitando no fundo escuro */
+  color: white;
+  
+  /* outline: none = remove a borda azul que aparece quando você clica no campo */
+  /* outline é diferente de border - é a linha que aparece no foco (quando você clica) */
+  /* Sem isso, quando você clica no campo, aparece uma borda azul padrão do navegador */
+  /* outline: none remove essa borda padrão */
+  outline: none;
+}
+
+/* Estilos especiais para o texto placeholder dos inputs */
+/* placeholder = o texto cinza que aparece quando o campo está vazio */
+/* ::placeholder é um "pseudo-elemento" - modifica uma parte específica do elemento */
+/* Exemplo: "Digite seu email" que aparece antes de você começar a digitar */
+.login-box input::placeholder {
+  /* color: #aaa = cor do placeholder em cinza claro */
+  /* #aaa = hexadecimal para cinza claro */
+  /* Mais claro que o texto branco, então você sabe que é um placeholder */
+  color: #aaa;
+}
+
+/* Estilos para o botão dentro de .login-box */
+/* O botão "Entrar" */
+.login-box button {
+  /* width: 100% = largura total (mesma largura do input acima) */
+  /* Faz o botão ocupar toda a largura disponível */
+  width: 100%;
+  
+  /* padding: 12px = espaço interno de 12 pixels */
+  /* Cria um botão mais "gordinho" e fácil de clicar */
+  /* Mais padding = botão maior, mais fácil de clicar com o dedo (mobile) */
+  padding: 12px;
+  
+  /* background: linear-gradient = gradiente no botão */
+  /* 90deg = gradiente horizontal (da esquerda para direita) */
+  /* #7f5cff = roxo claro (lado esquerdo do botão) */
+  /* #ff8a5c = laranja (lado direito do botão) */
+  /* O botão terá um gradiente roxo-laranja horizontal, bem colorido e chamativo */
+  background: linear-gradient(90deg, #7f5cff, #ff8a5c);
+  
+  /* border: none = remove a borda padrão do botão */
+  /* Botões HTML têm uma borda padrão feia, isso remove */
+  border: none;
+  
+  /* border-radius: 8px = bordas mais arredondadas (8 pixels) */
+  /* Mais arredondado que os inputs (6px), deixando o botão mais destacado */
+  border-radius: 8px;
+  
+  /* color: white = texto do botão branco */
+  /* Branco contrasta bem com o fundo colorido do botão */
+  color: white;
+  
+  /* font-weight: bold = texto em negrito */
+  /* Deixa o texto "Entrar" mais destacado e fácil de ler */
+  font-weight: bold;
+  
+  /* cursor: pointer = muda o cursor para "mãozinha" quando passa o mouse */
+  /* Indica visualmente que o elemento é clicável */
+  /* Sem isso, o cursor seria uma seta, o que não indica clicabilidade */
+  cursor: pointer;
+}
+
+/* Estilos que se aplicam quando você passa o mouse sobre o botão */
+/* :hover é um "pseudo-classe" - aplica estilos em uma condição específica */
+/* :hover = quando o mouse está sobre o elemento */
+.login-box button:hover {
+  /* opacity: 0.9 = quando passa o mouse, o botão fica 90% opaco (um pouco transparente) */
+  /* Cria um efeito visual de "hover" - o botão escurece um pouco quando você passa o mouse */
+  /* Isso dá feedback visual ao usuário de que o elemento é interativo */
+  opacity: 0.9;
+}
+
+/* Estilos para o link "Esqueceu sua senha?" dentro de .login-box */
+/* <a> é o elemento HTML para links */
+.login-box a {
+  /* display: block = faz o link ocupar toda a largura (não fica "grudado" no botão) */
+  /* Por padrão, links são "inline" (ficam na mesma linha) */
+  /* block faz ele ficar em uma linha separada, ocupando toda a largura */
+  /* Isso cria um espaçamento visual entre o botão e o link */
+  display: block;
+  
+  /* margin-top: 15px = espaço de 15 pixels acima do link */
+  /* Cria um espaço entre o botão e o link */
+  /* Faz o link não ficar colado no botão */
+  margin-top: 15px;
+  
+  /* font-size: 13px = letra bem pequena (13 pixels) */
+  /* Menor que o label, indicando que é menos importante */
+  font-size: 13px;
+  
+  /* color: #ccc = cor cinza claro para o texto do link */
+  /* #ccc = cinza claro em hexadecimal */
+  /* Mais discreto que o texto branco, indicando que é secundário */
+  color: #ccc;
+  
+  /* text-decoration: none = remove o sublinhado padrão dos links */
+  /* Por padrão, links têm um risco embaixo (underline) */
+  /* text-decoration: none remove isso, deixando mais limpo/moderno */
+  text-decoration: none;
+}
+
+/* Comentário CSS */
+/* LADO DIREITO */
+
+/* Estilos para elementos com a classe "right" */
+/* .right = lado direito da tela (onde fica a imagem de fundo) */
+.right {
+  /* width: 60% = ocupa 60% da largura da tela */
+  /* Junto com o .left (40%), totaliza 100% da tela */
+  /* O lado direito é maior para mostrar mais da imagem de fundo */
+  width: 60%;
+  
+  /* background-image: url() = define uma imagem de fundo */
+  /* '/bg-login.png' = caminho da imagem (está na pasta public) */
+  /* O / no início significa "raiz do site" (pasta public) */
+  /* bg-login.png é o nome do arquivo de imagem */
+  background-image: url('/bg-login.png');
+  
+  /* background-size: contain = faz a imagem caber inteiramente na área */
+  /* contain = redimensiona a imagem para caber toda dentro da área, mantendo a proporção */
+  /* A imagem inteira será visível, sem cortes */
+  /* Se a proporção não corresponder, pode deixar espaços vazios nas laterais ou em cima/embaixo */
+  background-size: contain;
+  
+  /* background-repeat: no-repeat = não repete a imagem */
+  /* Sem isso, se a imagem for menor que a área, ela se repetiria várias vezes */
+  background-repeat: no-repeat;
+  
+  /* background-position: center = centraliza a imagem de fundo */
+  /* center = coloca o centro da imagem no centro da área */
+  /* Isso garante que a parte central da imagem seja mostrada */
+  background-position: center;
+}
